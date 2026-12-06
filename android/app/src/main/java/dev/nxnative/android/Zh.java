@@ -473,6 +473,22 @@ public final class Zh {
         put("On Wi-Fi", "使用 Wi-Fi");
         put("On Wi-Fi or mobile data", "使用 Wi-Fi 或移动数据");
 
+        // Remaining visible settings descriptions
+        put("Building, playing, updating and what to try when something fails (opens the browser)", "构建、游玩、更新，以及出现问题时的处理方法（将在浏览器中打开）");
+        put("The small button at the top centre that hides the on-screen controls", "位于屏幕顶部中央、用于隐藏虚拟按键的小按钮");
+        put("On the controller, or the phone without one", "连接手柄时由手柄震动；未连接手柄时由手机震动");
+        put("Keeps the busiest threads off the small cores", "避免最繁忙的线程运行在小核心上");
+        put("The same look on a game's companion screen", "在游戏的伴侣屏幕上应用相同的滤镜效果");
+        put("A game's own settings (tap its tile) override these.", "单个游戏的设置（点击游戏图标进入）会覆盖此处的默认设置。");
+        put("Search every switch; each starts at Auto", "搜索所有开关；每项初始均为自动");
+        put("Game, pack and save folders", "游戏、资源包和存档文件夹");
+        put("Remove leftovers and old files; never saves", "清理残留数据和旧文件；不会删除存档");
+        put("While Home shows a game being prepared", "主页显示游戏正在准备时保持屏幕常亮");
+        put("Can this phone run your games?", "这台手机能运行你的游戏吗？");
+        put("Needs no game", "无需添加游戏");
+        put("The newest log", "最新日志");
+        put("Sections of Settings", "设置分类");
+        put("Search every setting", "搜索所有设置");
         put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
