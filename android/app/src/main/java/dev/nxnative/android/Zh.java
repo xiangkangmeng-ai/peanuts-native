@@ -371,6 +371,17 @@ public final class Zh {
         if (source == null) return null;
         String translated = WORDS.get(source);
         if (translated != null) return translated;
+        if (source.startsWith("Switch to ")) return "切换到 " + source.substring("Switch to ".length());
+        if (source.startsWith("Fit ")) return "适用于 " + source.substring(4);
+        if (source.startsWith("In ")) return "用于 " + source.substring(3);
+        if (source.startsWith("No backups of ") && source.endsWith(" here yet")) return "尚无 " + source.substring(14, source.length() - 9) + " 的备份";
+        if (source.startsWith("Restore ") && source.endsWith(" from")) return "从以下位置恢复 " + source.substring(8, source.length() - 5);
+        if (source.startsWith("Import ") && source.endsWith(" from")) return "从以下位置导入 " + source.substring(7, source.length() - 5);
+        if (source.startsWith("Remove ") && source.endsWith(" data…")) return "移除 " + source.substring(7, source.length() - 6) + " 的数据…";
+        if (source.startsWith("Remove ") && source.endsWith("?")) return "移除 " + source.substring(7, source.length() - 1) + "？";
+        if (source.startsWith("Install ") && source.endsWith("?")) return "安装 " + source.substring(8, source.length() - 1) + "？";
+        if (source.startsWith("The releases did not load: ")) return "无法加载发布版本：" + source.substring(27);
+        if (source.startsWith("This phone's GPU is ")) return "此手机的 GPU 为 " + source.substring(20);
         int titleBreak = source.indexOf(" · ");
         if (titleBreak > 0) {
             String title = WORDS.get(source.substring(0, titleBreak));
