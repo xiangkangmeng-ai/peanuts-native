@@ -57,11 +57,14 @@ jobs:
             -PnxPackStage="$RUNNER_TEMP/nxnative/stage" \
             apk
 
+      - name: Prepare APK for distribution
+        run: cp android/app/out/nxnative-android-peanuts.apk android/app/out/Peanuts-Native-zhCN.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: peanuts-native-zhcn-apk
-          path: android/app/out/nxnative-android-peanuts.apk
+          path: android/app/out/Peanuts-Native-zhCN.apk
           if-no-files-found: error
           retention-days: 14
 
