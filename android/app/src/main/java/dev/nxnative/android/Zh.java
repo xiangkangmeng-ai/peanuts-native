@@ -588,6 +588,19 @@ public final class Zh {
         put("The phone's clock", "手机时钟");
         put("The picture size the game draws at, as on a Switch. Handheld also turns on the game's touch screen. From the next start; while the game runs, its in-game panel changes it at once.", "游戏的渲染分辨率，与 Switch 上的画面尺寸相同。掌机模式还会启用游戏的触摸屏。下次启动时生效；游戏运行期间可通过游戏内面板立即更改。");
         put("From the next start; while the game runs, its in-game panel changes it at once.", "下次启动时生效；游戏运行期间可通过游戏内面板立即更改。");
+        // Upscaler and DLSS/FSR tuning choices
+        put("Default", "默认");
+        put("1x (the game's own)", "1x（游戏自身设置）");
+        put("Steadiest", "最稳定");
+        put("Steady", "稳定");
+        put("Balanced", "均衡");
+        put("Clear", "清晰");
+        put("Clearest", "最清晰");
+        put("GSR 2 (smooth images)", "GSR 2（画面平滑）");
+        put("FSR 1 (sharp, fast)", "FSR 1（清晰、快速）");
+        put("FSR 3.1 (sharp, steady)", "FSR 3.1（清晰、稳定）");
+        put("Sharpness", "锐度");
+        put("Temporal sharpness", "时间性锐度");
         put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
