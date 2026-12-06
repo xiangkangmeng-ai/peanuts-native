@@ -197,6 +197,20 @@ public final class Zh {
         put("Game resolution", "游戏分辨率");
         put("Frame rate cap", "帧率上限");
         put("Frame generation", "帧生成");
+        put("Less than a minute", "不到一分钟");
+        put("Stopped by you", "已由你停止");
+        put("Stopped: not enough space", "已停止：存储空间不足");
+        put("Stopped: its shaders need the DLC", "已停止：着色器需要对应 DLC");
+        put("Stopped: a game file is gone", "已停止：游戏文件已丢失");
+        put("Stopped: a game file is damaged", "已停止：游戏文件已损坏");
+        put("Stopped: untested game version", "已停止：此游戏版本未经测试");
+        put("Stopped: the game files cannot be used", "已停止：游戏文件无法使用");
+        put("Stopped: it made no progress", "已停止：任务没有进展");
+        put("Stopped", "已停止");
+        put("The companion beside the game, a TV, rotation, keeping the screen on", "游戏旁的伴侣屏幕、电视、屏幕旋转和常亮设置");
+        put("Use recommended · ", "使用推荐设置 · ");
+        put("Reset to defaults · ", "恢复默认设置 · ");
+
         put("On-screen controls", "屏幕虚拟按键");
         put("Screen rotation", "屏幕旋转");
         put("Open the in-game panel with a controller", "使用手柄打开游戏内面板");
@@ -282,6 +296,13 @@ public final class Zh {
             if (title != null) return title + " · " + source.substring(titleBreak + 3);
         }
         if (source.matches("\\d+ cheats?")) return source.replaceAll("(\\d+) cheats?", "$1 个金手指");
+        java.util.regex.Matcher cheatFor = java.util.regex.Pattern.compile("(\\d+) cheats? for (.+)").matcher(source);
+        if (cheatFor.matches()) return cheatFor.group(1) + " 个金手指，适用于 " + cheatFor.group(2);
+        java.util.regex.Matcher cheatOn = java.util.regex.Pattern.compile("(\\d+) of (\\d+) cheats? on").matcher(source);
+        if (cheatOn.matches()) return "已启用 " + cheatOn.group(1) + "/" + cheatOn.group(2) + " 个金手指";
+        if (source.startsWith("Cheats for ")) return "适用于 " + source.substring("Cheats for ".length()) + " 的金手指";
+        if (source.startsWith("build ") && source.length() > 6) return "构建版本 " + source.substring(6);
+        if ("your version".equals(source)) return "当前版本";
         if (source.matches("\\d+ mods?")) return source.replaceAll("(\\d+) mods?", "$1 个模组");
         if (source.matches("\\d+ game folders?")) return source.replaceAll("(\\d+) game folders?", "$1 个游戏文件夹");
         if (source.matches("\\d+ update and DLC folders?")) return source.replaceAll("(\\d+) update and DLC folders?", "$1 个更新与 DLC 文件夹");
