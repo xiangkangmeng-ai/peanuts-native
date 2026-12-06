@@ -489,6 +489,51 @@ public final class Zh {
         put("The newest log", "最新日志");
         put("Sections of Settings", "设置分类");
         put("Search every setting", "搜索所有设置");
+        put("Lets adb commands add games, start Prepare and install GPU drivers. Off: only you, in the app", "允许通过 ADB 命令添加游戏、开始准备和安装 GPU 驱动。关闭时，仅允许你在应用内操作");
+        put("Turn ADB control on?", "开启 ADB 控制？");
+        put("While it is on, adb, and any other app on this phone, can add games, start Prepare and install or pick a GPU driver through Peanuts Native's launcher, without asking you. A GPU driver is code that runs inside the game. Turn it on only while you use adb, then off again.", "开启后，ADB 以及此手机上的其他应用都可以通过 Peanuts Native 启动器添加游戏、开始准备流程、安装或选择 GPU 驱动，而无需再次询问。GPU 驱动是在游戏内部运行的代码。请仅在使用 ADB 期间开启，用完后立即关闭。");
+        put("Games in this app:", "此应用包含的游戏：");
+        put("Firmware and keys should be the same version.", "固件版本应与密钥版本一致。");
+        put("A new build starts only while the phone charges", "仅在手机充电时开始新的构建任务");
+        put("Delete original dumps of games already built", "删除已完成构建的游戏原始转储文件");
+        put("Make your own Miis for games", "为游戏创建自己的 Mii");
+        put("Cheats and mods in the quick menu", "在快捷菜单中显示金手指和模组");
+        put("Also offer a new version on its first day, before it is a full release", "新版本发布首日、正式版推出前，也提供该版本供选择");
+        put("Games find your amiibo on Peanuts' stand, from their next start. Off: they find none, as before.", "从下次启动游戏起，游戏可以读取 Peanuts 展示架中的 amiibo。关闭时，游戏将无法读取 amiibo，与原来行为相同。");
+        put("Turning this on downloads each amiibo's picture from AmiiboAPI on GitHub (raw.githubusercontent.com) when a page shows it. Off: Peanuts' own card, nothing downloaded.", "开启后，页面显示 amiibo 时会从 GitHub 上的 AmiiboAPI 下载对应图片。关闭时使用 Peanuts 内置图片，不会下载任何内容。");
+        put("Pages made for one game that show on the second screen while you play, like its map or items. Install, update or remove them.", "为特定游戏制作的页面，可在游玩时显示于第二屏幕，例如地图或道具界面。你可以安装、更新或移除这些页面。");
+        put("Pages made for one game that show beside it or from the in-game menu while you play, like its map or items. Install, update or remove them.", "为特定游戏制作的页面，可在游玩时显示在游戏旁边，或从游戏内菜单打开，例如地图或道具界面。你可以安装、更新或移除这些页面。");
+        put("developer readout on (long press to turn off)", "开发者调试信息已开启（长按关闭）");
+        put("Used by games and companions. Missing characters in Android's fonts can prevent a game from starting.", "游戏和伴侣屏幕都会使用这些字体。Android 字体缺少某些字符时，可能导致游戏无法启动。");
+        put("On: no .nup copy for NSP and XCI", "开启：NSP 和 XCI 文件不再复制为 .nup 文件");
+        put("Off: imports into a .nup copy", "关闭：导入时会复制为 .nup 文件");
+        put("Off. Tap to follow the system's touch feedback setting again.", "已关闭。点击以重新跟随系统的触觉反馈设置。");
+        put("System: follows Android's touch feedback setting. Tap to turn the app's own haptics off.", "系统：跟随 Android 的触觉反馈设置。点击以关闭应用自身的触觉反馈。");
+        put("Reduced: fades and progress only. Tap to follow the system's animation setting again.", "简化：仅保留淡入淡出和进度动画。点击以重新跟随系统的动画设置。");
+        put("System: follows Android's animation setting. Tap for reduced motion (fades and progress only).", "系统：跟随 Android 的动画设置。点击以启用简化动画（仅保留淡入淡出和进度动画）。");
+        put("On: soft sounds for each step, choice and Play. Silent when Android's touch sounds are off or the phone is on silent.", "开启：在每个步骤、选择和开始游戏时播放轻柔提示音。若 Android 触摸音效已关闭或手机处于静音状态，则不会播放。");
+        put("Off. Tap for soft sounds on each step, choice and Play, here and in the in-game menus.", "已关闭。点击后，设置页面和游戏内菜单将在每个步骤、选择和开始游戏时播放轻柔提示音。");
+        put("On: music or a video keeps playing beside the game.", "开启：游戏运行时，音乐或视频仍可在后台继续播放。");
+        put("Off: starting a game pauses music or a video.", "关闭：启动游戏时会暂停音乐或视频。");
+        put("On: messages for testers and the in-game menu's tool words show. Tap to turn them off.", "开启：显示测试人员提示，以及游戏内菜单中的工具术语。点击可关闭。");
+        put("Off: no messages for testers, and the in-game menu in plain words. The log keeps them. Tap to show them.", "关闭：不显示测试人员提示，游戏内菜单改用简明文字；日志仍会保留相关信息。点击可重新显示。");
+        put("On: games start on the other screen, the companion is on this one. Tap to swap back. Takes effect at the next game start.", "开启：游戏将在另一块屏幕启动，伴侣屏幕显示在当前屏幕。点击可切换回来；下次启动游戏时生效。");
+        put("Off: games start on this screen, the companion is on the other one. Tap to swap, for a clip-on top screen. Takes effect at the next game start.", "关闭：游戏在当前屏幕启动，伴侣屏幕显示在另一块屏幕。适用于外接夹装式顶部屏幕；点击可交换，下次启动游戏时生效。");
+        put("Play on the TV: a game starts full screen on a TV or monitor. Tap to follow the system.", "电视游戏模式：游戏将在电视或显示器上全屏启动。点击以跟随系统设置。");
+        put("System: a TV or monitor shows what Android sends it. Tap to start games on the TV instead.", "系统模式：电视或显示器显示 Android 输出的内容。点击后改为在电视上启动游戏。");
+        put("On: a second screen shows the game you are on, with Play and its page. Tap to leave that screen to Android.", "开启：第二屏幕显示当前游戏及其启动入口和详情页面。点击可将第二屏幕交还给 Android。");
+        put("Off: a second screen shows Android's own launcher while you are here. Tap to turn it on.", "关闭：第二屏幕在此处显示 Android 自带启动器。点击可开启游戏伴侣屏幕。");
+        put("On: with a controller connected, the game shares this screen with its companion. Arrange screens in the in-game menu moves them.", "开启：连接手柄时，游戏与伴侣屏幕会共享当前屏幕。可在游戏内菜单的屏幕排列功能中调整位置。");
+        put("Off: the game keeps the whole screen; Companion in the in-game menu opens the companion over it.", "关闭：游戏占用整个屏幕；可通过游戏内菜单中的“伴侣屏幕”在游戏画面上方打开伴侣界面。");
+        put("Play on the TV is on: the game goes to the TV, its companion stays on this device.", "电视游戏模式已开启：游戏显示在电视上，伴侣屏幕保留在此设备上。");
+        put("On: while you play on this device, a connected TV or monitor shows the companion.", "开启：在此设备上游玩时，已连接的电视或显示器将显示伴侣屏幕。");
+        put("Off: the companion stays on this device.", "关闭：伴侣屏幕保留在此设备上。");
+        put("Needs Bottom screen on.", "需要先开启底部屏幕。");
+        put("Android's own screen while you play. Tap for the game's live stats there.", "游玩时显示 Android 自带界面。点击可改为显示游戏实时统计信息。");
+        put("Stats: frame rate, frame times, GPU, CPU, temperature, battery and the game's RAM while you play. A four-finger tap on the game hides or shows it. Tap for the game's cover instead.", "统计信息：游玩时显示帧率、帧耗时、GPU、CPU、温度、电量和游戏内存占用。游玩时用四指点击可隐藏或显示；点击此项可改为显示游戏封面。");
+        put("The game's cover stays on the second screen while you play. A four-finger tap on the game hides or shows it. Tap to leave it to Android.", "游玩时在第二屏幕显示游戏封面。用四指点击游戏可隐藏或显示封面；点击此项可将第二屏幕交还给 Android。");
+        put("the importer is not in this build", "此构建版本未包含导入器");
+        put("not added yet", "尚未添加");
         put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
@@ -558,6 +603,15 @@ public final class Zh {
         java.util.regex.Matcher step = java.util.regex.Pattern.compile("Step (\\d+) of (\\d+)").matcher(source);
         if (step.matches()) return "第 " + step.group(1) + " 步，共 " + step.group(2) + " 步";
         if (source.endsWith(" is ready to play.")) return source.substring(0, source.length() - " is ready to play.".length()) + " 已准备就绪，可以开始游戏。";
+
+        if (source.startsWith("Builds start from ")) return "构建将在 " + source.substring("Builds start from ".length()) + " 开始";
+        if (source.startsWith("What is new in ")) return "版本更新内容：" + source.substring("What is new in ".length());
+        if (source.startsWith("Developer second-screen readout: ")) return "开发者第二屏幕调试信息：" + source.substring("Developer second-screen readout: ".length());
+        if (source.startsWith("Firmware added from ")) return "已添加固件，来源：" + source.substring("Firmware added from ".length());
+        if (source.matches("\\d+ set")) return "已设置 " + source.substring(0, source.length() - 4) + " 项";
+        java.util.regex.Matcher allAdvanced = java.util.regex.Pattern.compile("All (\\d+) in Advanced").matcher(source);
+        if (allAdvanced.matches()) return "高级设置中的全部 " + allAdvanced.group(1) + " 项";
+        if (source.startsWith("Try this if ") && source.endsWith(".")) return "适用于以下情况：" + source.substring(12, source.length() - 1);
         return source;
     }
 }
