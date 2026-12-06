@@ -163,7 +163,7 @@ public final class PUi {
 
     public static void status(TextView t, CharSequence s, int colorRes) {
         t.setText(TextUtils.concat("●  ", Zh.text(s)));   // keeps spans (PUi.joined)
-        t.setContentDescription(s);   // the dot is decoration: a screen reader says the state only
+        t.setContentDescription(Zh.text(s));   // the dot is decoration: a screen reader says the state only
         t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // the state changes while the screen shows (Checking… → Ready): said when it does
         t.setTextColor(col(t.getContext(), colorRes));
     }
@@ -189,8 +189,8 @@ public final class PUi {
             addView(text, fill());
             copy = button(c, "Copy details", Kind.QUIET, v -> {
                 android.content.ClipboardManager cm = c.getSystemService(android.content.ClipboardManager.class);
-                if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Peanuts Native details", text.getText()));   // PEANUTS: rebrand
-                android.widget.Toast.makeText(c, "Details copied", android.widget.Toast.LENGTH_SHORT).show();
+                if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText(Zh.text("Peanuts Native details"), text.getText()));   // PEANUTS: rebrand
+                android.widget.Toast.makeText(c, Zh.text("Details copied"), android.widget.Toast.LENGTH_SHORT).show();
             });
             copy.setPadding(dp(c, 4), 0, dp(c, 4), 0);
             copy.setVisibility(GONE);
@@ -203,8 +203,8 @@ public final class PUi {
         public void open(boolean on) {
             text.setVisibility(on ? VISIBLE : GONE);
             copy.setVisibility(on ? VISIBLE : GONE);
-            toggle.setText(on ? "Hide details" : "Details");
-            toggle.setContentDescription(on ? "Hide details" : "Show details");
+            toggle.setText(Zh.text(on ? "Hide details" : "Details"));
+            toggle.setContentDescription(Zh.text(on ? "Hide details" : "Show details"));
         }
 
         /** The details to show (the view hides when there are none); an open view stays open */
@@ -472,11 +472,11 @@ public final class PUi {
             lp.leftMargin = dp(c, 10);
             addView(label, lp);
             setIcon(drawable);
-            setContentDescription(s);
+            setContentDescription(Zh.text(s));
             setOnClickListener(l);
         }
 
-        public void setText(CharSequence s) { label.setText(s); setContentDescription(s); }
+        public void setText(CharSequence s) { label.setText(s); setContentDescription(Zh.text(s)); }
 
         public void setIcon(int drawable) {
             icon.setImageDrawable(drawable == 0 ? null : PUi.icon(getContext(), drawable, textColor(kind)));
@@ -495,7 +495,7 @@ public final class PUi {
         v.setImageDrawable(icon(c, drawable, R.color.bn_text));
         v.setScaleType(ImageView.ScaleType.CENTER);
         style(c, v, k, 14);
-        v.setContentDescription(description);
+        v.setContentDescription(Zh.text(description));
         v.setClickable(true);
         v.setFocusable(true);
         v.setOnClickListener(l);
