@@ -2,6 +2,7 @@ package dev.nxnative.android;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -59,6 +60,13 @@ public final class MainActivity extends Activity {
     private File pendingGame;   // a game folder (or .nup) waiting for its pack folder
     private String pendingId;
     private File pendingPackPick;   // the pack folder the user just picked (remembered in Prefs once it is accepted)
+
+    /** This side-by-side zh-CN build uses Simplified Chinese resources regardless of the phone's system language. */
+    @Override protected void attachBaseContext(Context base) {
+        android.content.res.Configuration config = new android.content.res.Configuration(base.getResources().getConfiguration());
+        config.setLocale(Locale.SIMPLIFIED_CHINESE);
+        super.attachBaseContext(base.createConfigurationContext(config));
+    }
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
