@@ -5,6 +5,10 @@ on:
     branches: [zh-cn-localization]
   workflow_dispatch:
 
+concurrency:
+  group: zh-cn-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
