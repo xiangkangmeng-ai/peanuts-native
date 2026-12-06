@@ -210,7 +210,7 @@ public final class PUi {
         /** The details to show (the view hides when there are none); an open view stays open */
         public Details set(CharSequence s) {
             boolean none = s == null || s.length() == 0;
-            if (!none && !s.toString().contentEquals(text.getText())) text.setText(s);
+            if (!none && !s.toString().contentEquals(text.getText())) text.setText(Zh.text(s));
             setVisibility(none ? GONE : VISIBLE);
             return this;
         }
@@ -476,7 +476,7 @@ public final class PUi {
             setOnClickListener(l);
         }
 
-        public void setText(CharSequence s) { label.setText(s); setContentDescription(Zh.text(s)); }
+        public void setText(CharSequence s) { label.setText(Zh.text(s)); setContentDescription(Zh.text(s)); }
 
         public void setIcon(int drawable) {
             icon.setImageDrawable(drawable == 0 ? null : PUi.icon(getContext(), drawable, textColor(kind)));
@@ -591,7 +591,7 @@ public final class PUi {
             return this;
         }
 
-        public Setting value(CharSequence s) { value.setText(s); value.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
+        public Setting value(CharSequence s) { value.setText(Zh.text(s)); value.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
     }
 
     /** A choice of a few words side by side in one rounded track (Recommended | Custom): the picked one on banana yellow. pick gets the index when the player picks another */
