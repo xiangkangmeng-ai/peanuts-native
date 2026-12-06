@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -64,3 +64,21 @@ jobs:
           path: android/app/out/nxnative-android-peanuts.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zhcn-v0.1.11-build.${{ github.run_number }}
+          name: Peanuts Native 简体中文版 0.1.11（构建 ${{ github.run_number }}）
+          body: |
+            Peanuts Native 简体中文独立构建。
+
+            - 安装包：`Peanuts-Native-zhCN.apk`
+            - 基于上游版本：0.1.11
+            - 构建提交：`${{ github.sha }}`
+            - 本版本为自动构建的预发布测试版；尚未经过真实设备完整兼容性验证。
+            - 应用仍需用户自行准备合法拥有的游戏数据、固件及密钥。
+          files: android/app/out/nxnative-android-peanuts.apk
+          fail_on_unmatched_files: true
+          prerelease: true
+          make_latest: false
