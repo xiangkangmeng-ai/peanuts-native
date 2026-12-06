@@ -1,6 +1,7 @@
 package dev.peanuts.ui;
 
 import dev.nxnative.android.R;
+import dev.nxnative.android.Zh;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -79,7 +80,7 @@ public final class PUi {
 
     public static TextView text(Context c, CharSequence s, float sp, int colorRes, int weight) {
         TextView t = new TextView(c);
-        t.setText(s);
+        t.setText(Zh.text(s));
         t.setTextSize(sp);
         t.setTextColor(col(c, colorRes));
         t.setTypeface(face(weight));
@@ -161,7 +162,7 @@ public final class PUi {
     }
 
     public static void status(TextView t, CharSequence s, int colorRes) {
-        t.setText(TextUtils.concat("●  ", s));   // keeps spans (PUi.joined)
+        t.setText(TextUtils.concat("●  ", Zh.text(s)));   // keeps spans (PUi.joined)
         t.setContentDescription(s);   // the dot is decoration: a screen reader says the state only
         t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // the state changes while the screen shows (Checking… → Ready): said when it does
         t.setTextColor(col(t.getContext(), colorRes));
@@ -423,7 +424,7 @@ public final class PUi {
         Button b = new Button(c) {
             @Override public void setEnabled(boolean on) { super.setEnabled(on); setAlpha(on ? 1f : 0.42f); }
         };
-        b.setText(s);
+        b.setText(Zh.text(s));
         b.setAllCaps(false);
         b.setTextSize(15);
         b.setTypeface(face(k == Kind.PRIMARY ? 700 : 600));
