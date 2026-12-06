@@ -276,6 +276,11 @@ public final class Zh {
         if (source == null) return null;
         String translated = WORDS.get(source);
         if (translated != null) return translated;
+        int titleBreak = source.indexOf(" · ");
+        if (titleBreak > 0) {
+            String title = WORDS.get(source.substring(0, titleBreak));
+            if (title != null) return title + " · " + source.substring(titleBreak + 3);
+        }
         if (source.matches("\\d+ cheats?")) return source.replaceAll("(\\d+) cheats?", "$1 个金手指");
         if (source.matches("\\d+ mods?")) return source.replaceAll("(\\d+) mods?", "$1 个模组");
         if (source.matches("\\d+ game folders?")) return source.replaceAll("(\\d+) game folders?", "$1 个游戏文件夹");
