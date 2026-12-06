@@ -216,8 +216,8 @@ public final class Zh {
     private Zh() {}
     public static CharSequence text(CharSequence source) {
         if (source == null) return null;
-        String translated = WORDS.get(source.toString());
-        return translated == null ? source : translated;
+        String translated = text(source.toString());
+        return translated.equals(source.toString()) ? source : translated;
     }
     public static String text(String source) {
         if (source == null) return null;
