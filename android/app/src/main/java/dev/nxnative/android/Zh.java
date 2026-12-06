@@ -151,6 +151,65 @@ public final class Zh {
         put("Hide", "隐藏");
         put("Search settings", "搜索设置");
         put("Search", "搜索");
+        // About, library and system requirements
+        put("Plays your own Switch games natively on this device.", "在此设备上原生运行你自己的 Switch 游戏。");
+        put("Peanuts cracked", "已运行的 Peanuts 实例");
+        put("The list of games is not in this build.", "此构建版本中没有游戏列表。");
+        put("Everyone on GitHub", "GitHub 上的所有贡献者");
+        put("Thanks to everyone who tested a game on their device and wrote what they saw.", "感谢所有在自己的设备上测试游戏并反馈结果的人。");
+        put("Looking in ", "正在扫描 ");
+        put(" folders…", " 个文件夹…");
+        put("Reads the folders again", "重新读取文件夹");
+        put("Done: ", "完成：");
+        put(" game", " 个游戏");
+        put(" games", " 个游戏");
+        put(" in your library. Tap to read the folders again.", " 已加入游戏库。点击可重新扫描文件夹。");
+        put("Needed to build a game (Build asks for them). Tap to pick the prod.keys from your own console.", "构建游戏需要密钥。点击选择你自己的主机导出的 prod.keys。");
+        put("Firmware added", "已添加固件");
+        put("Choose keys", "选择密钥");
+        put("Pick your prod.keys", "选择 prod.keys");
+        put("Pick the folder your firmware is extracted into, or a firmware .zip (its NCA files flat inside, stored or deflated).", "选择固件解压后的文件夹，或包含 NCA 文件的固件 ZIP 压缩包。");
+        put("Allow alarms", "允许闹钟");
+        put("Open settings", "打开设置");
+        put("Nothing to free: no built game still has its original game files in your folders (or the library is still scanning).", "无需释放空间：已构建的游戏不再依赖文件夹中的原始游戏文件（也可能是游戏库仍在扫描）。");
+        put("These games are built, so they play and rebuild without their original dump. Keep the original if you will add a later game update: an update can only be applied to the original.", "这些游戏已完成构建，无需原始转储文件即可运行和重新构建。如果以后要添加游戏更新，请保留原始文件，因为更新只能应用到原始文件。");
+        // Build queue and build history
+        put("Nothing builds now", "当前没有正在构建的任务");
+        put("A game's page builds it, and Build all builds every game that needs it, one after the other. History shows the builds that ended.", "可在游戏页面构建单个游戏，也可使用“全部构建”依次构建所有需要构建的游戏。历史记录会显示已结束的构建任务。");
+        put("Build all…", "全部构建…");
+        put("Pause", "暂停");
+        put("The build stops now. Resume goes on where it stopped.", "构建已暂停。恢复后会从停止的位置继续。");
+        put("Stop", "停止");
+        put("Go on anyway", "仍然继续");
+        put("The build queue is paused", "构建队列已暂停");
+        put("Resume", "恢复");
+        put("Stop all", "全部停止");
+        put("Waiting: the phone is hot", "等待中：手机温度过高");
+        put("Waiting: the battery is low", "等待中：电量过低");
+        put(" builds next.", " 将是下一个构建任务。");
+        put("Up next", "接下来");
+        put("Today", "今天");
+        put("Yesterday", "昨天");
+        put("No builds yet", "还没有构建记录");
+        put("The builds that end on this device show here: how long each one took, and why one stopped and what helps.", "此处会显示本设备上已结束的构建任务、耗时、停止原因和解决建议。");
+        put("Retry", "重试");
+        put("Add a DLC folder", "添加 DLC 文件夹");
+        put("Import again with DLC", "连同 DLC 重新导入");
+        put("Open the game page", "打开游戏页面");
+        put("Try anyway", "仍然尝试");
+        put("Share build log", "分享构建日志");
+        put("Game page", "游戏页面");
+        put("Dismiss", "忽略");
+        // App updates
+        put("What's new", "更新内容");
+        put("Beta", "测试版");
+        put("A pre-release: it becomes a full release after about a day without problems, and until then it may still have a fault. ", "这是预发布版本：如果约一天内没有发现问题，就会转为正式版本；在此之前仍可能存在故障。");
+        put("You can leave this page. The download goes on while the app is open.", "你可以离开此页面。只要应用仍在运行，下载就会继续。");
+        put("The changelog comes from GitHub and is kept after that. Connect, then try again.", "更新日志来自 GitHub，成功获取后会保存在本地。请连接网络后重试。");
+        put("The notes of this version are on its release page.", "此版本的更新说明位于发布页面。");
+        put("This release has no notes.", "此版本没有更新说明。");
+        put("The notes could not be shown. They are on the release page.", "无法显示更新说明，请前往发布页面查看。");
+
         put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
