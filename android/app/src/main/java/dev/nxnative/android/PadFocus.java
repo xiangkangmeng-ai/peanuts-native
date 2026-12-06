@@ -88,9 +88,6 @@ final class PadFocus {
             return this;
         }
 
-        // PEANUTS begin: a confirm button that does something clicks (dev.peanuts.ui.Feel; an OK without a listener stays as quiet as Cancel)
-        @Override public Builder setPositiveButton(CharSequence text, android.content.DialogInterface.OnClickListener l) { super.setPositiveButton(text, dev.peanuts.ui.Feel.confirm(l)); return this; }
-        // PEANUTS end
 
         @Override public AlertDialog create() {
             AlertDialog d = super.create();
