@@ -161,6 +161,11 @@ public final class SettingsSections {
     }
 
     private static boolean startsWord(String s, String start) {
+        return startsWordExact(s, start)
+                || startsWordExact(s, String.valueOf(dev.nxnative.android.Zh.text(start)));
+    }
+
+    private static boolean startsWordExact(String s, String start) {
         return s.startsWith(start) && (s.length() == start.length() || !Character.isLetter(s.charAt(start.length())));
     }
 
