@@ -51,6 +51,15 @@ public final class SettingsSections {
 
     private static Row r(String title, String icon) { return new Row(title, icon); }
 
+    private static boolean matches(String original, String actual) {
+        return original.equals(actual) || String.valueOf(dev.nxnative.android.Zh.text(original)).equals(actual);
+    }
+
+    private static boolean headingMatches(String original, String actual) {
+        return original.equalsIgnoreCase(actual)
+                || String.valueOf(dev.nxnative.android.Zh.text(original)).equalsIgnoreCase(actual);
+    }
+
     public static final List<Section> ALL = Collections.unmodifiableList(java.util.Arrays.asList(
             new Section("library", "Library", "library", "Where the app finds your games, the space they take and the time you played.",
                     new Group("Folders", r("Game folder", "folder-games"), r("Update and DLC folder", "addons"), r("Build folder", "folder-build"), r("Frontend pictures", "picture"), r("Frontend folder", "external"), r("Add folder", "add"),
@@ -134,7 +143,7 @@ public final class SettingsSections {
 
     /** Whether the row's icon follows its value (BY_VALUE) */
     public static boolean followsValue(String title) {
-        for (String[] r : BY_VALUE) if (r[0].equals(title)) return true;
+        for (String[] r : BY_VALUE) if (matches(r[0], title)) return true;
         return false;
     }
 
@@ -144,7 +153,7 @@ public final class SettingsSections {
      */
     public static String icon(Place p, String title, CharSequence value, Boolean on) {
         for (String[] r : BY_VALUE) {
-            if (!r[0].equals(title)) continue;
+            if (!matches(r[0], title)) continue;
             String now = on != null ? (on ? "on" : "off") : value == null ? "" : value.toString();
             for (int i = 1; i + 1 < r.length; i += 2) if (startsWord(now, r[i])) return r[i + 1];
         }
@@ -167,13 +176,13 @@ public final class SettingsSections {
 
     /** Where a row of this title goes; heading is the label it was built under on the long page (null: none, the first card) */
     public static Place place(String title, String heading) {
-        for (Section s : ALL) for (Group g : s.groups) for (Row r : g.rows) if (r.title.equals(title)) return new Place(s, g.label, r.icon);
+        for (Section s : ALL) for (Group g : s.groups) for (Row r : g.rows) if (matches(r.title, title)) return new Place(s, g.label, r.icon);
         return new Place(ofHeading(heading), MORE, null);
     }
 
     /** The section of one of upstream's headings; App for one this table does not know */
     static Section ofHeading(String heading) {
-        if (heading != null) for (String[] h : HEADINGS) if (h[0].equalsIgnoreCase(heading.trim())) return section(h[1]);
+        if (heading != null) for (String[] h : HEADINGS) if (headingMatches(h[0], heading.trim())) return section(h[1]);
         return section("app");
     }
 
@@ -205,7 +214,7 @@ public final class SettingsSections {
 
     /** The position of a row in its group (the table's order; a row it does not know after the others, in the order it was built) */
     public static int order(Section s, String group, String title) {
-        for (Group g : s.groups) if (g.label.equals(group)) for (int i = 0; i < g.rows.size(); i++) if (g.rows.get(i).title.equals(title)) return i;
+        for (Group g : s.groups) if (g.label.equals(group)) for (int i = 0; i < g.rows.size(); i++) if (matches(g.rows.get(i).title, title)) return i;
         return Integer.MAX_VALUE;
     }
 }
