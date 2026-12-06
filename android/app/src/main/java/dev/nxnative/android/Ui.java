@@ -120,7 +120,7 @@ final class Ui {
     }
 
     static void status(TextView t, CharSequence s, int colorRes) {
-        t.setText("●  " + s);
+        t.setText("●  " + Zh.text(s));
         t.setContentDescription(Zh.text(s));   // the dot is decoration: a screen reader says the state only
         t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);   // the state changes while the screen shows (Checking… → Ready): said when it does
         t.setTextColor(col(t.getContext(), colorRes));
@@ -168,7 +168,7 @@ final class Ui {
         /** The details to show (the view hides when there are none); an open view stays open */
         Details set(CharSequence s) {
             boolean none = s == null || s.length() == 0;
-            if (!none && !s.toString().contentEquals(text.getText())) text.setText(s);
+            if (!none && !s.toString().contentEquals(text.getText())) text.setText(Zh.text(s));
             setVisibility(none ? GONE : VISIBLE);
             return this;
         }
@@ -467,7 +467,7 @@ final class Ui {
             setOnClickListener(l);
         }
 
-        void setText(CharSequence s) { label.setText(s); setContentDescription(Zh.text(s)); }
+        void setText(CharSequence s) { label.setText(Zh.text(s)); setContentDescription(Zh.text(s)); }
 
         void setIcon(int drawable) {
             icon.setImageDrawable(drawable == 0 ? null : Ui.icon(getContext(), drawable, textColor(kind)));
@@ -620,25 +620,25 @@ final class Ui {
             return this;
         }
 
-        Setting value(CharSequence s) { value.setText(s); value.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
+        Setting value(CharSequence s) { value.setText(Zh.text(s)); value.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
         /** What the setting needs before it works, in a short line of its own under the value (null: none), so the value still says what the setting does */
-        Setting status(CharSequence s) { status.setText(s); status.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
+        Setting status(CharSequence s) { status.setText(Zh.text(s)); status.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
         /** The tag on the tags' line (null: none); warn picks the warning tint (Ui.tag) */
         Setting tag(Context c, CharSequence s, boolean warn) {
             if (s == null || s.length() == 0) { tag.setVisibility(View.GONE); line(); return this; }
-            tag.setText(s); styleTag(c, tag, warn); tag.setVisibility(View.VISIBLE);
+            tag.setText(Zh.text(s)); styleTag(c, tag, warn); tag.setVisibility(View.VISIBLE);
             line();
             return this;
         }
         /** A fixed label before the tag (Experimental), in the warning tint (null: none) */
         Setting badge(CharSequence s) {
-            badge.setText(s == null ? "" : s);
+            badge.setText(s == null ? "" : Zh.text(s));
             badge.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE);
             line();
             return this;
         }
         /** The muted line under the value (null: none) */
-        Setting note(CharSequence s) { note.setText(s); note.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
+        Setting note(CharSequence s) { note.setText(Zh.text(s)); note.setVisibility(s == null || s.length() == 0 ? View.GONE : View.VISIBLE); return this; }
 
         private CharSequence onText, offText;
         /** A switch row's value line in words for each state (what On does, what Off does): it follows the switch, so it never contradicts it */
@@ -771,7 +771,7 @@ final class Ui {
 
     /** A state chip's words again (they become known later) */
     static void statusChip(TextView t, CharSequence s) {
-        android.text.SpannableString sp = new android.text.SpannableString("●  " + s);
+        android.text.SpannableString sp = new android.text.SpannableString("●  " + Zh.text(s));
         sp.setSpan(new android.text.style.ForegroundColorSpan(col(t.getContext(), R.color.bn_leaf)), 0, 1, 0);
         t.setText(sp);
         t.setContentDescription(Zh.text(s));
