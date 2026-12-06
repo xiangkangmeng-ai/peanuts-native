@@ -1,0 +1,63 @@
+name: Build Peanuts Native Simplified Chinese APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Install native build tools
+        run: |
+          brew install ninja
+
+      - name: Build on-device packer stage
+        run: |
+          zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative" all
+
+      - name: Build side-by-side Chinese APK
+        working-directory: android/app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon \
+            -PnxApp=peanuts \
+            -PnxAppId=zhcn \
+            -PnxLabel="Peanuts Native 简体中文版" \
+            -PnxVersion=0.1.11-zhcn \
+            -PnxGenericHost=true \
+            -PnxPackStage="$RUNNER_TEMP/nxnative/stage" \
+            assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: peanuts-native-zhcn-debug-apk
+          path: android/app/out/nxnative-android-peanuts.apk
+          if-no-files-found: error
+          retention-days: 14
