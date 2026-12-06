@@ -75,6 +75,83 @@ public final class Zh {
         put("Needs", "需要"); put("Android's", "Android 的");
         put("This change takes effect after restarting the game.", "此更改将在重新启动游戏后生效。");
         put("Restart the game to apply this change.", "重新启动游戏以应用此更改。");
+        // First-run setup and storage
+        put("Allow file access", "允许访问文件");
+        put("Add your keys", "添加密钥");
+        put("Add your firmware", "添加固件");
+        put("Where are your games?", "你的游戏存放在哪里？");
+        put("Your own Switch games, built for this device. Four short steps: file access, your keys, your firmware, your games.", "为这台设备构建你自己的 Switch 游戏。只需四步：授予文件访问权限、添加密钥、添加固件并选择游戏目录。");
+        put("The app reads your games and your firmware where you keep them, on this device or an SD card. Android asks for this once.", "应用会读取保存在本机或 SD 卡中的游戏和固件。Android 只会请求一次此项权限。");
+        put("The prod.keys of your own console. The app opens NSP and XCI files with them; they never leave this device.", "请添加你自己的主机导出的 prod.keys。应用使用它读取 NSP 和 XCI 文件；密钥不会离开此设备。");
+        put("Games take their fonts from it, Miis their parts. The same version as your keys.", "游戏字体和 Mii 部件需要从固件中读取。请使用与密钥对应的固件版本。");
+        put("Every folder with NSP, NSZ, XCI, XCZ, .nup files or dump folders. Add each place you keep games.", "选择包含 NSP、NSZ、XCI、XCZ、.nup 文件或转储目录的文件夹。请添加所有游戏存放位置。");
+        put("Keys, firmware and folders stay on this device.", "密钥、固件和文件夹信息都保留在此设备上。");
+        put("Android opens its page for this app: turn the switch on, then come back here.", "Android 将打开此应用的权限页面：开启对应开关，然后返回此处。");
+        put("Setting up Peanuts Native", "正在设置 Peanuts Native");
+        put("Continue", "继续");
+        put("Phone", "手机");
+        put("SD card", "SD 卡");
+        put("game folder", "游戏文件夹");
+        put("update and DLC folder", "更新与 DLC 文件夹");
+        put("Step", "步骤");
+        put("of", "共");
+        // Game pages and shader notices
+        put("Switch 2 Edition", "Switch 2 版本");
+        put("Shader update", "着色器更新");
+        put("Optional", "可选");
+        put("Shader update available. Optional", "有可用的着色器更新（可选）");
+        put("Later", "稍后");
+        put("Update shaders", "更新着色器");
+        put("Clear", "清除");
+        put("A game's name", "游戏名称");
+        put("Played", "已游玩");
+        // Cheats and mods
+        put("Mods & Cheats", "模组与金手指");
+        put("Build the game first: cheats are made for one build of it", "请先构建游戏：金手指与特定游戏构建版本对应。");
+        put("Add cheats or mods from this device", "从此设备添加金手指或模组");
+        put("Cheats and mods from this device", "来自此设备的金手指和模组");
+        put("From your zip", "来自 ZIP 压缩包");
+        put("From your folder", "来自文件夹");
+        put("Added earlier", "之前添加");
+        put("From your file", "来自文件");
+        put("All cheats are off.", "所有金手指均已关闭。");
+        put("Close", "关闭");
+        put("Turn off", "关闭");
+        put("Turn on", "开启");
+        put("Could not turn ", "无法切换");
+        put(" off", "关闭");
+        put(" on", "开启");
+        put(". Its files are as they were.", "。文件未发生更改。");
+        put("Could not remove ", "无法移除");
+        put(".", "。");
+        put("cheat", "金手指");
+        put("mod", "模组");
+        put("cheats", "金手指");
+        put("mods", "模组");
+        put("For another version", "适用于其他版本");
+        put(" for ", "，适用于 ");
+        put("Cheats for ", "金手指适用于 ");
+        put(" of ", " 项中的 ");
+        put(" on", " 项已启用");
+        // Common library and action states
+        put("Ready to play", "可以开始游戏");
+        put("is ready to play.", "已准备就绪，可以开始游戏。");
+        put("Ready", "就绪");
+        put("Building", "正在构建");
+        put("Starting", "正在启动");
+        put("Importing", "正在导入");
+        put("Find", "查找");
+        put("Find a game", "查找游戏");
+        put("Sort", "排序");
+        put("View", "视图");
+        put("Screens off", "关闭屏幕");
+        put("Screens off while a build runs", "构建运行期间关闭屏幕");
+        put("Hidden", "已隐藏");
+        put("Show", "显示");
+        put("Hide", "隐藏");
+        put("Search settings", "搜索设置");
+        put("Search", "搜索");
+        put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
     private Zh() {}
