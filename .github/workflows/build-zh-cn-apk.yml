@@ -81,7 +81,7 @@ jobs:
             - 构建提交：`${{ github.sha }}`
             - 本版本为自动构建的预发布测试版；尚未经过真实设备完整兼容性验证。
             - 应用仍需用户自行准备合法拥有的游戏数据、固件及密钥。
-          files: android/app/out/nxnative-android-peanuts.apk
+          files: android/app/out/Peanuts-Native-zhCN.apk
           fail_on_unmatched_files: true
           prerelease: true
           make_latest: false
