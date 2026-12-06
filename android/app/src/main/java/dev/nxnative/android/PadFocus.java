@@ -70,6 +70,24 @@ final class PadFocus {
         Builder(Context c) { super(c); }
         Builder(Context c, int theme) { super(c, theme); }
 
+        @Override public Builder setTitle(CharSequence title) { super.setTitle(Zh.text(title)); return this; }
+        @Override public Builder setMessage(CharSequence message) { super.setMessage(Zh.text(message)); return this; }
+        @Override public Builder setPositiveButton(CharSequence text, android.content.DialogInterface.OnClickListener l) { super.setPositiveButton(Zh.text(text), dev.peanuts.ui.Feel.confirm(l)); return this; }
+        @Override public Builder setNegativeButton(CharSequence text, android.content.DialogInterface.OnClickListener l) { super.setNegativeButton(Zh.text(text), l); return this; }
+        @Override public Builder setNeutralButton(CharSequence text, android.content.DialogInterface.OnClickListener l) { super.setNeutralButton(Zh.text(text), l); return this; }
+        @Override public Builder setItems(CharSequence[] items, android.content.DialogInterface.OnClickListener l) {
+            CharSequence[] translated = new CharSequence[items.length];
+            for (int i = 0; i < items.length; i++) translated[i] = Zh.text(items[i]);
+            super.setItems(translated, l);
+            return this;
+        }
+        @Override public Builder setSingleChoiceItems(CharSequence[] items, int checked, android.content.DialogInterface.OnClickListener l) {
+            CharSequence[] translated = new CharSequence[items.length];
+            for (int i = 0; i < items.length; i++) translated[i] = Zh.text(items[i]);
+            super.setSingleChoiceItems(translated, checked, l);
+            return this;
+        }
+
         // PEANUTS begin: a confirm button that does something clicks (dev.peanuts.ui.Feel; an OK without a listener stays as quiet as Cancel)
         @Override public Builder setPositiveButton(CharSequence text, android.content.DialogInterface.OnClickListener l) { super.setPositiveButton(text, dev.peanuts.ui.Feel.confirm(l)); return this; }
         // PEANUTS end
