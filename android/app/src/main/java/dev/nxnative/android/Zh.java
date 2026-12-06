@@ -163,6 +163,14 @@ public final class Zh {
     public static String text(String source) {
         if (source == null) return null;
         String translated = WORDS.get(source);
-        return translated == null ? source : translated;
+        if (translated != null) return translated;
+        if (source.matches("\\d+ cheats?")) return source.replaceAll("(\\d+) cheats?", "$1 个金手指");
+        if (source.matches("\\d+ mods?")) return source.replaceAll("(\\d+) mods?", "$1 个模组");
+        if (source.matches("\\d+ game folders?")) return source.replaceAll("(\\d+) game folders?", "$1 个游戏文件夹");
+        if (source.matches("\\d+ update and DLC folders?")) return source.replaceAll("(\\d+) update and DLC folders?", "$1 个更新与 DLC 文件夹");
+        java.util.regex.Matcher step = java.util.regex.Pattern.compile("Step (\\d+) of (\\d+)").matcher(source);
+        if (step.matches()) return "第 " + step.group(1) + " 步，共 " + step.group(2) + " 步";
+        if (source.endsWith(" is ready to play.")) return source.substring(0, source.length() - " is ready to play.".length()) + " 已准备就绪，可以开始游戏。";
+        return source;
     }
 }
