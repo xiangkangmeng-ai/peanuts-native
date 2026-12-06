@@ -1,6 +1,8 @@
 name: Build Peanuts Native Simplified Chinese APK
 
 on:
+  push:
+    branches: [zh-cn-localization]
   workflow_dispatch:
 
 permissions:
@@ -30,16 +32,14 @@ jobs:
 
       - name: Install Android build tools
         run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
 
       - name: Install native build tools
-        run: |
-          brew install ninja
+        run: brew install ninja
 
       - name: Build on-device packer stage
-        run: |
-          zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative" all
+        run: zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative" all
 
       - name: Build side-by-side Chinese APK
         working-directory: android/app
@@ -52,12 +52,12 @@ jobs:
             -PnxVersion=0.1.11-zhcn \
             -PnxGenericHost=true \
             -PnxPackStage="$RUNNER_TEMP/nxnative/stage" \
-            assembleDebug
+            apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: peanuts-native-zhcn-debug-apk
+          name: peanuts-native-zhcn-apk
           path: android/app/out/nxnative-android-peanuts.apk
           if-no-files-found: error
           retention-days: 14
