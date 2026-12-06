@@ -39,7 +39,10 @@ jobs:
         run: brew install ninja
 
       - name: Build on-device packer stage
-        run: zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative" all
+        run: |
+          zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative" all
+          # The Peanuts app additionally needs its worker and Android Python extensions (_nxaes, _nxyaz0).
+          sh dm/peanuts/pack_worker/build.sh "$RUNNER_TEMP/nxnative/stage" "$RUNNER_TEMP/nxnative/py/prefix/include/python3.14"
 
       - name: Build side-by-side Chinese APK
         working-directory: android/app
