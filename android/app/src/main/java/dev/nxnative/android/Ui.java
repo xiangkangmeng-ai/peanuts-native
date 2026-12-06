@@ -194,8 +194,8 @@ final class Ui {
         t.setPadding(dp(a, 10), dp(a, 5), dp(a, 12), dp(a, 5));
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
-        t.setContentDescription(s + ": tap for details");
-        t.setOnClickListener(v -> new PadFocus.Builder(a).setTitle(title).setMessage(message).setPositiveButton("OK", null).show());
+        t.setContentDescription(Zh.text(s + ": tap for details"));
+        t.setOnClickListener(v -> new PadFocus.Builder(a).setTitle(Zh.text(title)).setMessage(Zh.text(message)).setPositiveButton(Zh.text("OK"), null).show());
         return t;
     }
 
@@ -800,15 +800,15 @@ final class Ui {
         int p = dp(a, 20);
         content.setPadding(p, dp(a, 4), p, dp(a, 8));
         sv.addView(content);
-        return new PadFocus.Builder(a).setTitle(title).setView(sv);
+        return new PadFocus.Builder(a).setTitle(Zh.text(title)).setView(sv);
     }
 
     /**
      * Asks before something is deleted or forgotten: what goes and what stays, in the message; the yes button in the danger color, Cancel the default.
      */
     static void confirmDanger(Activity a, String title, CharSequence message, String yes, Runnable r) {
-        AlertDialog d = new PadFocus.Builder(a).setTitle(title).setMessage(message)
-                .setPositiveButton(yes, (x, w) -> r.run()).setNegativeButton("Cancel", null).create();
+        AlertDialog d = new PadFocus.Builder(a).setTitle(Zh.text(title)).setMessage(Zh.text(message))
+                .setPositiveButton(Zh.text(yes), (x, w) -> r.run()).setNegativeButton(Zh.text("Cancel"), null).create();
         d.setOnShowListener(x -> {
             Button b = d.getButton(AlertDialog.BUTTON_POSITIVE);
             if (b != null) b.setTextColor(col(a, R.color.bn_danger));
