@@ -534,6 +534,26 @@ public final class Zh {
         put("The game's cover stays on the second screen while you play. A four-finger tap on the game hides or shows it. Tap to leave it to Android.", "游玩时在第二屏幕显示游戏封面。用四指点击游戏可隐藏或显示封面；点击此项可将第二屏幕交还给 Android。");
         put("the importer is not in this build", "此构建版本未包含导入器");
         put("not added yet", "尚未添加");
+        // GPU driver settings page
+        put("On this phone", "此手机");
+        put("Add a driver", "添加驱动");
+        put("From a file", "从文件安装");
+        put("Default (System)", "默认（系统）");
+        put("Follow the recommendation for this game or the app default.", "遵循此游戏的推荐设置或应用默认设置。");
+        put("The phone's own driver.", "此手机自带的驱动。");
+        put("Check each release's supported GPUs.", "请查看各个驱动版本支持的 GPU 型号。");
+        put("In the app's driver folder.", "位于应用的驱动文件夹中。");
+        put("Pick a zip file", "选择 ZIP 文件");
+        put("A driver zip with its meta.json, from anywhere on the phone.", "选择手机任意位置中包含 meta.json 的驱动 ZIP 压缩包。");
+        put("This source has no driver zips in its releases.", "此来源的发布版本中没有驱动 ZIP 文件。");
+        put("Try again", "重试");
+        put("Remove driver", "移除驱动");
+        put("Install", "安装");
+        put("Remove", "移除");
+        put("Recommended for this phone.", "推荐用于此手机。");
+        put("Installed from this file", "已从此文件安装");
+        put("Installing", "正在安装");
+        put("Pre-release", "预发布版");
         put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
@@ -612,6 +632,21 @@ public final class Zh {
         java.util.regex.Matcher allAdvanced = java.util.regex.Pattern.compile("All (\\d+) in Advanced").matcher(source);
         if (allAdvanced.matches()) return "高级设置中的全部 " + allAdvanced.group(1) + " 项";
         if (source.startsWith("Try this if ") && source.endsWith(".")) return "适用于以下情况：" + source.substring(12, source.length() - 1);
+
+        if (source.startsWith("System is the phone's own driver. A custom one can make a game run faster or look right, and another game worse. ")) {
+            String tail = source.substring("System is the phone's own driver. A custom one can make a game run faster or look right, and another game worse. ".length());
+            if (tail.equals("Your choice applies to this game on its next start.")) return "系统驱动是手机自带的驱动。自定义驱动可能提升某些游戏的速度或画面效果，也可能导致其他游戏表现变差。此选择将在下次启动该游戏时生效。";
+            if (tail.equals("Your choice applies to games using the app default.")) return "系统驱动是手机自带的驱动。自定义驱动可能提升某些游戏的速度或画面效果，也可能导致其他游戏表现变差。此选择将应用于使用应用默认设置的游戏。";
+        }
+        if (source.startsWith("Default (") && source.endsWith(")")) return "默认（" + source.substring(9, source.length() - 1) + "）";
+        if (source.startsWith("Recommended (") && source.endsWith(")")) return "推荐（" + source.substring(13, source.length() - 1) + "）";
+        if (source.startsWith("The phone's own driver for its ") && source.endsWith(".")) return "此手机的 GPU 使用系统驱动：" + source.substring(31, source.length() - 1);
+        if (source.startsWith("Look for drivers made for Adreno ") && source.endsWith(".")) return "请查找适用于 Adreno " + source.substring(33, source.length() - 1) + " 的驱动。";
+        if (source.startsWith("Not installed: ")) return "安装失败：" + source.substring(15);
+        if (source.startsWith("Version ") && source.contains(", by ") && source.endsWith(".")) {
+            int by = source.indexOf(", by ");
+            return "版本 " + source.substring(8, by) + "，作者：" + source.substring(by + 5, source.length() - 1) + "。";
+        }
         return source;
     }
 }
