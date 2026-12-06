@@ -554,6 +554,40 @@ public final class Zh {
         put("Installed from this file", "已从此文件安装");
         put("Installing", "正在安装");
         put("Pre-release", "预发布版");
+        // Settings choice dialogs and option names
+        put("Auto", "自动");
+        put("Softer", "更柔和");
+        put("Soft", "柔和");
+        put("Max", "最大");
+        put("Original (the game's own size)", "原始（游戏自身尺寸）");
+        put("Phone 1440p (2560x1440)", "手机 1440p（2560×1440）");
+        put("Phone 1080p (1920x1080)", "手机 1080p（1920×1080）");
+        put("Phone 720p (1280x720)", "手机 720p（1280×720）");
+        put("Phone 540p (960x540)", "手机 540p（960×540）");
+        put("Phone 480p (848x480)", "手机 480p（848×480）");
+        put("Fit (keep aspect)", "适应屏幕（保持宽高比）");
+        put("Stretch to screen", "拉伸至屏幕尺寸");
+        put("Home, or hold − and + (half a second)", "主页键，或长按 − 和 +（半秒）");
+        put("Home button only", "仅主页键");
+        put("Hold − and + only (half a second)", "仅长按 − 和 +（半秒）");
+        put("Nearest neighbor (fastest, blocky)", "最近邻（速度最快，画面有明显像素块）");
+        put("Bilinear (fastest, softest)", "双线性（速度最快，画面最柔和）");
+        put("FSR 1 (sharp, fast; too bright on Qualcomm's driver in some games)", "FSR 1（清晰、快速；部分游戏在 Qualcomm 驱动下可能过亮）");
+        put("Native (sharpest, slowest)", "原生（最清晰，速度最慢）");
+        put("SGSR 1 (sharp, fast, one pass)", "SGSR 1（清晰、快速，单次处理）");
+        put("Scanlines", "扫描线");
+        put("CRT (scanlines, mask, vignette)", "CRT（扫描线、遮罩、暗角）");
+        put("Curved CRT (as CRT, with a curved screen)", "曲面 CRT（与 CRT 相同，并带有曲面屏幕效果）");
+        put("Dot matrix (a handheld LCD's dots)", "点阵（掌机 LCD 像素点效果）");
+        put("LCD3x (an LCD's RGB subpixels)", "LCD3x（LCD 的 RGB 子像素效果）");
+        put("Docked: the TV picture, up to 1080p", "底座模式：电视画面，最高 1080p");
+        put("Handheld: up to 720p, lighter on the GPU", "掌机模式：最高 720p，对 GPU 负载更低");
+        put("Handheld: this game needs it (touch or pointer)", "掌机模式：此游戏需要此模式（触控或指针操作）");
+        put("Each game's own", "每个游戏各自设置");
+        put("Each game's own (most: Docked)", "每个游戏各自设置（大多数为底座模式）");
+        put("The phone's clock", "手机时钟");
+        put("The picture size the game draws at, as on a Switch. Handheld also turns on the game's touch screen. From the next start; while the game runs, its in-game panel changes it at once.", "游戏的渲染分辨率，与 Switch 上的画面尺寸相同。掌机模式还会启用游戏的触摸屏。下次启动时生效；游戏运行期间可通过游戏内面板立即更改。");
+        put("From the next start; while the game runs, its in-game panel changes it at once.", "下次启动时生效；游戏运行期间可通过游戏内面板立即更改。");
         put("The game's cover", "游戏封面");
     }
     private static void put(String en, String zh) { WORDS.put(en, zh); }
@@ -647,6 +681,9 @@ public final class Zh {
             int by = source.indexOf(", by ");
             return "版本 " + source.substring(8, by) + "，作者：" + source.substring(by + 5, source.length() - 1) + "。";
         }
+
+        if (source.startsWith("Not a valid date and time: ")) return "日期或时间无效：" + source.substring("Not a valid date and time: ".length());
+        if (source.startsWith("Press the controller button for Switch ")) return "请按下对应 Switch " + source.substring("Press the controller button for Switch ".length()) + " 的手柄按钮。";
         return source;
     }
 }
