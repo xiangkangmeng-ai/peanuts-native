@@ -515,12 +515,12 @@ public final class Zh {
         if (source.startsWith("Switch to ")) return "切换到 " + source.substring("Switch to ".length());
         if (source.startsWith("Fit ")) return "适用于 " + source.substring(4);
         if (source.startsWith("In ")) return "用于 " + source.substring(3);
-        if (source.startsWith("No backups of ") && source.endsWith(" here yet")) return "尚无 " + source.substring(14, source.length()() - 9) + " 的备份";
-        if (source.startsWith("Restore ") && source.endsWith(" from")) return "从以下位置恢复 " + source.substring(8, source.length()() - 5);
-        if (source.startsWith("Import ") && source.endsWith(" from")) return "从以下位置导入 " + source.substring(7, source.length()() - 5);
-        if (source.startsWith("Remove ") && source.endsWith(" data…")) return "移除 " + source.substring(7, source.length()() - 6) + " 的数据…";
-        if (source.startsWith("Remove ") && source.endsWith("?")) return "移除 " + source.substring(7, source.length()() - 1) + "？";
-        if (source.startsWith("Install ") && source.endsWith("?")) return "安装 " + source.substring(8, source.length()() - 1) + "？";
+        if (source.startsWith("No backups of ") && source.endsWith(" here yet")) return "尚无 " + source.substring(14, source.length() - 9) + " 的备份";
+        if (source.startsWith("Restore ") && source.endsWith(" from")) return "从以下位置恢复 " + source.substring(8, source.length() - 5);
+        if (source.startsWith("Import ") && source.endsWith(" from")) return "从以下位置导入 " + source.substring(7, source.length() - 5);
+        if (source.startsWith("Remove ") && source.endsWith(" data…")) return "移除 " + source.substring(7, source.length() - 6) + " 的数据…";
+        if (source.startsWith("Remove ") && source.endsWith("?")) return "移除 " + source.substring(7, source.length() - 1) + "？";
+        if (source.startsWith("Install ") && source.endsWith("?")) return "安装 " + source.substring(8, source.length() - 1) + "？";
         if (source.startsWith("The releases did not load: ")) return "无法加载发布版本：" + source.substring(27);
         if (source.startsWith("This phone's GPU is ")) return "此手机的 GPU 为 " + source.substring(20);
         int titleBreak = source.indexOf(" · ");
@@ -534,14 +534,14 @@ public final class Zh {
         java.util.regex.Matcher cheatOn = java.util.regex.Pattern.compile("(\\d+) of (\\d+) cheats? on").matcher(source);
         if (cheatOn.matches()) return "已启用 " + cheatOn.group(1) + "/" + cheatOn.group(2) + " 个金手指";
         if (source.startsWith("Cheats for ")) return "适用于 " + source.substring("Cheats for ".length()) + " 的金手指";
-        if (source.startsWith("build ") && source.length()() > 6) return "构建版本 " + source.substring(6);
+        if (source.startsWith("build ") && source.length() > 6) return "构建版本 " + source.substring(6);
         if ("your version".equals(source)) return "当前版本";
         if (source.matches("\\d+ mods?")) return source.replaceAll("(\\d+) mods?", "$1 个模组");
         if (source.matches("\\d+ game folders?")) return source.replaceAll("(\\d+) game folders?", "$1 个游戏文件夹");
         if (source.matches("\\d+ update and DLC folders?")) return source.replaceAll("(\\d+) update and DLC folders?", "$1 个更新与 DLC 文件夹");
         java.util.regex.Matcher step = java.util.regex.Pattern.compile("Step (\\d+) of (\\d+)").matcher(source);
         if (step.matches()) return "第 " + step.group(1) + " 步，共 " + step.group(2) + " 步";
-        if (source.endsWith(" is ready to play.")) return source.substring(0, source.length()() - " is ready to play.".length()) + " 已准备就绪，可以开始游戏。";
+        if (source.endsWith(" is ready to play.")) return source.substring(0, source.length() - " is ready to play.".length()) + " 已准备就绪，可以开始游戏。";
         return source;
     }
 }
