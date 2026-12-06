@@ -267,6 +267,87 @@ public final class Zh {
         put("Share build log", "分享构建日志");
         put("Game page", "游戏页面");
         put("Dismiss", "忽略");
+        // Save backups and restore
+        put("No backup made", "未创建备份");
+        put("The save could not be backed up. It was only read, never changed.", "无法备份存档。应用只读取了存档，没有修改它。");
+        put("Restore saves", "恢复存档");
+        put("Not imported", "未导入");
+        put("That folder could not be read as a save. Nothing was changed.", "无法将该文件夹识别为存档。没有任何内容被修改。");
+        put("That zip could not be read as a save. Nothing was changed.", "无法将该 ZIP 压缩包识别为存档。没有任何内容被修改。");
+        put("No backups of ", "没有备份：");
+        put("Restore ", "恢复");
+        put("Import ", "导入");
+        put("from", "来源");
+        // Users and profiles
+        put("Add user", "添加用户");
+        put("Add a user", "添加用户");
+        put("Playing now", "当前玩家");
+        put("Change picture", "更换头像");
+        put("Rename", "重命名");
+        put("Remove user", "移除用户");
+        put("Show saves", "查看存档");
+        put("Name", "名称");
+        put("Asks when there are two or more users", "有两个或更多用户时询问");
+        put("Asks when the app opens and before games from shortcuts", "应用打开时以及通过快捷方式启动游戏前询问");
+        put("Who's playing?", "谁在玩？");
+        put("Don't ask, ", "不再询问，");
+        // amiibo
+        put("Off for this game", "此游戏已关闭");
+        put("Yours", "我的 amiibo");
+        put("None of yours yet. Import .bin files, a folder or a ZIP pack of your own amiibo, or pick one in the game.", "你还没有 amiibo。可以导入自己的 .bin 文件、文件夹或 ZIP 压缩包，也可以在游戏中选择。");
+        put("No amiibo found", "未找到 amiibo");
+        put("AmiiboAPI lists no amiibo for this game. It looked for one, so any of yours can be placed.", "AmiiboAPI 未列出此游戏支持的 amiibo，因此可以放置你拥有的任意 amiibo。");
+        put("Pictures and names come from AmiiboAPI.", "图片和名称来自 AmiiboAPI。");
+        put("AmiiboAPI lists no use of it in this game. The game may still take it.", "AmiiboAPI 未列出此 amiibo 在本游戏中的用途，但游戏仍可能支持它。");
+        put("In ", "用于 ");
+        put("Game data on it", "amiibo 中的游戏数据");
+        put("Reset game data", "重置游戏数据");
+        put("Also used by", "也用于");
+        put("Remove from yours", "从我的 amiibo 中移除");
+        put("Reset game data?", "重置游戏数据？");
+        put("Remove ", "移除");
+        put(" starts over with this amiibo, as the first time it is placed. Other games keep their data on it.", "将像首次放置此 amiibo 一样重新开始。其他游戏保存在其中的数据不会改变。");
+        put("It leaves yours with every game's data on it. The file you imported it from stays where it is.", "此 amiibo 将从你的收藏中移除，其中各游戏的数据也会一并移除。原始导入文件会保留在原位置。");
+        put("Your own amiibo, from this device. Peanuts reads which amiibo each file is; it needs no keys and never downloads any.", "来自此设备的你自己的 amiibo。Peanuts 会识别每个文件对应的 amiibo，无需密钥，也不会下载任何内容。");
+        put("Import amiibo", "导入 amiibo");
+        put("Reading the amiibo you picked.", "正在读取你选择的 amiibo。");
+        // Storage cleanup
+        put("Nothing to clean up.", "没有可清理的内容。");
+        put("A game's data", "游戏数据");
+        put("A game's pack and shaders are kept while it is in your list. Remove game data… shows what it takes first.", "游戏仍在列表中时，其资源包和着色器会保留。点击“移除游戏数据…”可先查看将删除的内容。");
+        put("Remove ticked", "移除已勾选项");
+        put("Looking at the app's storage…", "正在检查应用存储空间…");
+        put("Removing…", "正在移除…");
+        put("Not everything was removed", "未能移除所有内容");
+        put("A game is running: stop it first (its in-game panel › Stop the game).", "游戏正在运行：请先在游戏内面板中停止游戏。");
+        put("Prepare is running: wait for it, or pause it, and close the app's Prepare first.", "正在准备游戏：请等待或暂停任务，并先关闭应用中的准备页面。");
+        put("A copy into the app is running: wait for it.", "正在向应用复制文件：请等待操作完成。");
+        put("A save backup or a pack export of ", "正在备份存档或导出资源包：");
+        // GPU drivers
+        put("On this phone", "此手机上的驱动");
+        put("Add a driver", "添加驱动");
+        put("From a file", "从文件安装");
+        put("Install", "安装");
+        put("Install again", "重新安装");
+        put("Try again", "重试");
+        put("Show older releases", "显示更早的版本");
+        put("Hide notes", "隐藏说明");
+        put("Notes", "说明");
+        put("This source has no driver zips in its releases.", "此来源的发布版本中没有驱动 ZIP 文件。");
+        put("no connection to GitHub", "无法连接到 GitHub");
+        put("GitHub did not answer in time", "GitHub 响应超时");
+        put("The releases did not load: ", "无法加载发布版本：");
+        put("Check the connection and try again.", "请检查网络连接后重试。");
+        put("System is the phone's own driver. A custom one can make a game run faster or look right, and another game worse.", "系统驱动是手机自带的驱动。自定义驱动可能提升某些游戏的速度或画面，也可能让其他游戏表现更差。");
+        put("This phone's GPU is ", "此手机的 GPU 为 ");
+        put("Pick a GPU driver", "选择 GPU 驱动");
+        put("Open the app's settings", "打开应用设置");
+        // Readiness and diagnostic actions
+        put("Checking…", "正在检查…");
+        put("Share", "分享");
+        put("Run again", "重新检查");
+        put("Copy report", "复制报告");
+
         // App updates
         put("What's new", "更新内容");
         put("Beta", "测试版");
